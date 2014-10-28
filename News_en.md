@@ -5,7 +5,8 @@ Bean-Query News
 ## [2014-10-29] First release version(1.0.0) is now available
 I have just released version 1.0.0. It is now in Sonatype OSS repository, and should be able to copied to maven central repository in a short time. I will send another news when it is already in maven central repository.
 
-URL to download from Sonatype OSS repository: https://oss.sonatype.org/service/local/repositories/releases/content/cn/jimmyshi/bean-query/1.0.0/
+URL to download from Sonatype OSS repository: 
+https://oss.sonatype.org/content/groups/public/cn/jimmyshi/bean-query/1.0.0/
 
 Code in Github: https://github.com/Jimmy-Shi/bean-query/tree/bean-query-1.0.0
 
