@@ -2,6 +2,10 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2014-10-29] The first release (1.0.0) is already in maven central repository
+
+As title.
+
 ## [2014-10-29] First release version(1.0.0) is now available
 I have just released version 1.0.0. It is now in Sonatype OSS repository, and should be able to copied to maven central repository in a short time. I will send another news when it is already in maven central repository.
 
