@@ -2,6 +2,18 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2014-11-03] Release bug fixing version(1.0.1)
+Change log: 
+* [Fix Exception when sorting with a not existing property or the property value is null.](https://github.com/Jimmy-Shi/bean-query/issues/3)
+
+Add it to your project via Maven
+```xml
+<dependency>
+  <groupId>cn.jimmyshi</groupId>
+  <artifactId>bean-query</artifactId>
+  <version>1.0.1</version>
+</dependency>
+```
 ## [2014-10-29] The first release (1.0.0) is already in maven central repository
 
 As title.
