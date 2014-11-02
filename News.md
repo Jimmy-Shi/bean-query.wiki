@@ -2,7 +2,7 @@ Bean-Query 新闻页
 =============
 [Click Here](News_en) for English version.
 
-## [2014-11-03] 修改Bug的版本版本(1.0.1)已发布
+## [2014-11-03] 修改Bug的版本(1.0.1)已发布
 修改内容：
 * [Fix Exception when sorting with a not existing property or the property value is null.](https://github.com/Jimmy-Shi/bean-query/issues/3)
 
