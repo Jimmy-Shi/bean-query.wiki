@@ -1,4 +1,4 @@
-1. Usage  
+1. [Usage](#usage)  
 1.1. Sorting  
 1.2. Filtering  
 1.3. Converting  
