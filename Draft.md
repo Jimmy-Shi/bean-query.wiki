@@ -1,7 +1,7 @@
 Index
 ===
 1. [Usage](#usage)  
-1.1. Enabling Bean Query
+1.1. Enabling Bean Query  
 1.2. Sorting  
 1.3. Filtering  
 1.4. Converting  
@@ -39,6 +39,20 @@ public static <T> BeanQuery<T> select(Selector<T> selector);
 ```
 ## Sorting
 
+### Sorting Beans with a Bean comparator
+```java
+List<Book> sortResult=selectBean(Book.class).orderBy(yourComparator).executeFrom(bookCollection);
+```
+Above codes sort the `bookCollection` with the `yourComparator`. It has the same effect as below code:
+```java
+List copied = new ArrayList(bookCollection);
+Collections.sort(copied, yourComparator);
+sortResult=copied
+```
+### Sorting Beans with by bean property
+```java
+List<Book> sortResult=selectBean(Book.class).orderBy("bean.propertyName",beanPropertyComparator).executeFrom(bookCollection);
+```
 ## Filtering
 ## Converting
 # Components  
