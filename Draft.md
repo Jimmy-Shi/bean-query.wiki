@@ -39,7 +39,7 @@ public static <T> BeanQuery<T> select(Selector<T> selector);
 ```
 ## Sorting
 
-### Sorting Beans with a Bean comparator
+### Sorting Beans with comparator applies on bean
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy(yourComparator).executeFrom(bookCollection);
 ```
@@ -47,12 +47,33 @@ Above codes sort the `bookCollection` with the `yourComparator`. It has the same
 ```java
 List copied = new ArrayList(bookCollection);
 Collections.sort(copied, yourComparator);
-sortResult=copied
+sortResult=copied;
 ```
-### Sorting Beans with by bean property
+### Sorting Beans by comparator applies on bean property
 ```java
-List<Book> sortResult=selectBean(Book.class).orderBy("bean.propertyName",beanPropertyComparator).executeFrom(bookCollection);
+List<Book> sortResult=selectBean(Book.class).orderBy("author.name",beanPropertyComparator).executeFrom(bookCollection);
 ```
+Above codes sort the `bookCollection` with the `beanPropertyComparator` applies on item's `author.name` property value. It has the same effect as below code:
+```java
+List copied = new ArrayList(bookCollection);
+Collections.sort(copied, new Comparator() {
+  @Override
+  public int compare(Object o1, Object o2) {
+    return beanPropertyComparator.compare(getProperty(o1), getProperty(o2));
+  }
+
+  private Object getProperty(Object o) {
+    try {
+      return PropertyUtils.getProperty(o, "author.name");
+    } catch (Exception ex) {
+      return null;
+    }
+  }
+});
+sortResult=copied;
+```
+### Sorting Beans by comparable bean property
+
 ## Filtering
 ## Converting
 # Components  
