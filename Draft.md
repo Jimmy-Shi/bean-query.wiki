@@ -1,6 +1,6 @@
 Index
 ===
-1. [Usage](#usage)  
+1. [Usage](#Usage)  
 1.1. Enabling Bean Query  
 1.2. Sorting  
 1.3. Filtering  
