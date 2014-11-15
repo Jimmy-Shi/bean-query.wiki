@@ -1,17 +1,13 @@
 Index
 ===
 1. [Usage](#usage)  
-1.1. Enabling Bean Query  
-1.2. Sorting  
-1.3. Filtering  
-1.4. Converting  
-2. Components  
-2.1. Selectors  
-2.2. Matchers  
-2.3. Comparators  
-3. Concepts  
-3.1. Hamcrest matchers  
-3.2. BeanUtils property names  
+1.1. [Enabling Bean Query](#enabling-bean-query)  
+1.2. [Sorting](#sorting)  
+1.3. [Filtering](#filtering)  
+1.4. [Converting](#converting)   
+2. [Concepts](#concepts)  
+2.1. [Hamcrest matchers](#hamcrest-matchers)  
+2.2. [BeanUtils property names](#beanutils)  
 
 # Usage
 Bean Query reuses [Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/), [Apache Commons Collections](http://commons.apache.org/proper/commons-collections/), [Java Hamcrest](http://hamcrest.org/JavaHamcrest/) to make [sorting](#sorting), [filtering](#filtering) and [converting](#converting) a collection of java bean easily.
@@ -88,7 +84,7 @@ This function is implemented by providing a [ComparableObjectComparator](https:/
 2. Then return comparable1.compareTo(comparable2) 
 3. If there is an exception in the above step, return 0 as the result 
 
-## DESC & ASC Sorting
+### DESC & ASC Sorting
 For all sorting methods, the default sorting way is considered as `ASC` sorting, you can easily to revert the sort method by calling `desc()` method. Sample code as below:
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy("author.name",beanPropertyComparator).desc().executeFrom(bookCollection);
