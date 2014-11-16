@@ -110,7 +110,7 @@ Collections.sort(copied, new Comparator() {
 sortedResult=copied;
 ```
 
-The string object "author.name" is a property name to fetch property values from java beans, read section [BeanUtils Property Name](##beanutils-property-name) for more information.
+The string object "author.name" is a property name to fetch property values from java beans, read section [BeanUtils property name](#beanutils-property-name) for more information.
 ### Sorting Beans by comparable bean property
 ```java
 List<Book> sortedResult=selectBean(Book.class).orderBy("author.name").executeFrom(bookCollection);
@@ -183,7 +183,7 @@ After execution, object `result` contains books that their names started with "B
 
 * Static methods `anyOf`, `startsWith`, `is`, `greaterThan` and `lessThan` are built-in Hamcrest matcher methods.
 * Static method `BeanPropertyMatcher value(String property, Matcher<?> matcher)` is defined by Bean Query to allow Hamcrest matchers applied on bean properties.
-* The string object "name" and "price" are a property name to fetch property value of a java bean, read section [BeanUtils property names](#beanUtils-property-names) for more information.
+* The string object "name" and "price" are a property name to fetch property value of a java bean, read section [BeanUtils property name](#beanutils-property-name) for more information.
  
 ## Converting
 Bean Query allows to convert the sorted/filtered result into a (list of) other object(s). There are 2 predefined converting behavior.
@@ -221,7 +221,7 @@ After executing above codes, all items of the `result` object is a `LinkedHashMa
 * key=price, value=book.getPrice()
 * key=mainAuthor, value=book.getMainAuthor()
 
-If you don't want to know the price and name, you don't have to included them in the result map items. It is very simple to `except` them when create the BeanQuery. Sample code below:
+If you don't want to know the price and name, you don't have to included them in the result map items. It is very simple to `except` them when creating the BeanQuery instance. Sample code below:
 ```java
 List<Map<String, Object>> result = select(allOf(Book.class).except("name","price")).from(bookCollection).execute();
 ``` 
@@ -243,7 +243,7 @@ The above 3 lines of code has the same effect. After executing any line of them,
 * key=p, value=book.getPrice()
 * key=mainAuthor, value=book.getMainAuthor()
 
-The string objects "name", "price", "mainAuthor" are property names to fetch property values of a java bean, read section [BeanUtils property names](#beanUtils-property-names) for more information.
+The string objects "name", "price", "mainAuthor" are property names to fetch property values of a java bean, read section [BeanUtils property name](#beanutils-property-name) for more information.
 
 The token "as" is a separator between property name and alias, it is case sensitive.
 
@@ -256,7 +256,7 @@ List<Map<String, Object>> result = select(allOf(Book.class).except("authorList",
                                          ).from(bookCollection).execute();
 ```
 ### Customize converting
-By implementing a [Selector<T>](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/Selector.java) instance and create BeanQuery instance by calling the `BeanQuery.select(Selector<T> selector)` method, You can customize the converting.
+By implementing a [Selector<T>](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/Selector.java) instance and create BeanQuery instance by calling the `public static <T> BeanQuery<T> select(Selector<T> selector)` method, You can customize the converting.
 
 # Concepts
 ## Hamcrest matchers
@@ -264,7 +264,7 @@ Hamcrest is a framework for writing matcher objects allowing 'match' rules to be
 * Read [Java Hamcrest Tutorial](https://code.google.com/p/hamcrest/wiki/Tutorial) to learn it.
 * Code repository of Hamcrest matchers: https://github.com/hamcrest/JavaHamcrest.
 
-Since `BeanQuery` is a subclass of the `org.hamcrest.Matchers` class, once you static import the `BeanQuery`, all the Hamcrest built-in matchers is available.
+Since `BeanQuery` is a subclass of the `org.hamcrest.Matchers` class, once you static import the `BeanQuery`, all the Hamcrest built-in matchers are available.
 
 ### Useful matchers
 Below content of this section is copied from the Hamcrest tutorial.
@@ -304,7 +304,7 @@ In this BeanQuery lib, we use `BeanUtils` to fetch property value from bean to c
 * Official web site: http://commons.apache.org/proper/commons-beanutils/
 * User Guide: http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#package_description
 
-### BeanUtils Property Name
+### BeanUtils property name
 The feature we used a lot is the [PropertyUtils.getProperty(Object bean, String name)](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/PropertyUtils.html#getProperty(java.lang.Object, java.lang.String)) method. 
 With this method, it is very easy to fetch simple/nested/indexed/mapped property value of a java bean at runtime. 
 
