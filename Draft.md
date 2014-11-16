@@ -1,5 +1,7 @@
-Index
+User Guide
 ===
+
+# Index
 1. [Usage](#usage)  
 1.1. [Enabling Bean Query](#enabling-bean-query)  
 1.2. [Sorting](#sorting)  
@@ -13,7 +15,7 @@ Index
 Bean Query reuses [Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/), [Apache Commons Collections](http://commons.apache.org/proper/commons-collections/), [Java Hamcrest](http://hamcrest.org/JavaHamcrest/) to make [sorting](#sorting), [filtering](#filtering) and [converting](#converting) a collection of java bean easily.
 ## Enabling Bean Query
 To enable Bean Query in your maven project, you should:
-* Added it to your dependencies.
+* 1. Added it to your dependencies.
 ```xml
 <dependency>
   <groupId>cn.jimmyshi</groupId>
@@ -21,11 +23,11 @@ To enable Bean Query in your maven project, you should:
   <version>${Bean-Query-Version}</version>
 </dependency>
 ```
-* Import BeanQuery
+* 2. Import BeanQuery
 ```java
 import static cn.jimmyshi.beanquery.BeanQuery.*;
 ```
-* Create a [BeanQuery](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/BeanQuery.java) instance with one of the below methods
+* 3. Create a [BeanQuery](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/BeanQuery.java) instance with one of the below methods
 ```java
 public static BeanQuery<Map<String, Object>> select(KeyValueMapSelector... selectors);
 public static BeanQuery<Map<String, Object>> select(String selectString);
@@ -34,7 +36,7 @@ public static <T> BeanQuery<T> selectBean(Class<T> beanClass);
 public static <T> BeanQuery<T> select(Selector<T> selector);
 ```
 ## Sorting
-Bean Query allows to sort a collection of java beans easily. The sorting function is implemented by [Comparators](#comparators), currently 3 sorting types are supported.
+Bean Query allows to sort a collection of java beans easily. Currently 3 sorting types are supported.
 ### Sorting Beans with comparator applies on bean
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy(yourComparator).executeFrom(bookCollection);
@@ -69,13 +71,13 @@ Collections.sort(copied, new Comparator() {
 sortedResult=copied;
 ```
 
-The string object "author.name" is a property name to fetch property value of a java bean, read section [BeanUtils property names](#beanUtils-property-names) for more information.
+The string object "author.name" is a property name to fetch property value of a java bean, read section [BeanUtils Property Name](##beanutils-property-name) for more information.
 ### Sorting Beans by comparable bean property
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy("author.name").executeFrom(bookCollection);
 ```
 Above codes assume that each item of the `bookCollection` has a comparable property `author.name`. For each `author.name` call their `compareTo` method to compare.
-This function is implemented by providing a [ComparableObjectComparator](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/comparators/ComparableObjectComparator.java) to compare the property value. The `compare` method of this ComparableObjectComparator works in the below way:
+This function is implemented by providing a [ComparableObjectComparator](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/comparators/ComparableObjectComparator.java) to compare the property value. The `compare` method of this `ComparableObjectComparator` works in the below way:
 
 1. First convert the input objects to comparable instances(comparable1, comparable2). If they are null or not instance of comparable, the convert result is null. 
   * If both converted result are null, return 0. 
@@ -85,7 +87,7 @@ This function is implemented by providing a [ComparableObjectComparator](https:/
 3. If there is an exception in the above step, return 0 as the result 
 
 ### DESC & ASC Sorting
-For all sorting methods, the default sorting way is considered as `ASC` sorting, you can easily to revert the sort method by calling `desc()` method. Sample code as below:
+For all sorting methods, the default sorting way is considered as `ASC` sorting, you can easily revert the sort method by calling `desc()` method. Sample code as below:
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy("author.name",beanPropertyComparator).desc().executeFrom(bookCollection);
 ```
