@@ -1,7 +1,7 @@
-User Guide
+使用说明
 ===
 
-# Index
+# 目录
 1. [Usage](#usage)  
 1.1. [Enabling Bean Query](#using-bean-query)  
 1.2. [Sorting](#sorting)  
@@ -11,14 +11,15 @@ User Guide
 2.1. [Hamcrest matchers](#hamcrest-matchers)  
 2.2. [BeanUtils](#beanutils)  
 
-# Usage
-Bean Query reuses [Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/), [Apache Commons Collections](http://commons.apache.org/proper/commons-collections/), [Java Hamcrest](http://hamcrest.org/JavaHamcrest/) to make [sorting](#sorting), [filtering](#filtering) and [converting](#converting) a (collection) of java bean easily.
+# 用法
+Bean Query 复用[Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/), [Apache Commons Collections](http://commons.apache.org/proper/commons-collections/), [Java Hamcrest](http://hamcrest.org/JavaHamcrest/) 
+来简化对Bean集合的[排序](#sorting), [过滤](#filtering) 和 [转换](#converting)。
 
-* The first section [Using Bean Query](#using-bean-query) guide you through all important methods. 
-* Sections [sorting](#sorting), [filtering](#filtering) and [converting](#converting) classify usage according to different scenario.
-* If you prefer test case based illustration, you can read test case suit [BeanQueryExample.java](https://github.com/Jimmy-Shi/bean-query/blob/master/src/test/java/cn/jimmyshi/beanquery/example/BeanQueryExample.java).
+* 第一节 [使用Bean Query](#using-bean-query) 引导你了解BeanQuery所有重要的方法。 
+* [排序](#sorting), [过滤](#filtering)和[转换](#converting) 这三节根据使用场景分类介绍用法。
+* 如果你喜欢基于测试用例的使用介绍,[BeanQueryExample.java](https://github.com/Jimmy-Shi/bean-query/blob/master/src/test/java/cn/jimmyshi/beanquery/example/BeanQueryExample.java)用Junit测试用例的方式介绍了BeanQuery的使用方式。
 
-## Using Bean Query
+## 使用Bean Query
 In order to use BeanQuey, you need to know how to enable the BeanQuery project, how to create the BeanQuery instance, how to setup where condition, how to setup sorting `Comparator`, and how to execute the BeanQuery.
 This section lead you to go through all important methods of this BeanQuery lib. 
 
