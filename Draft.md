@@ -118,25 +118,24 @@ List<Book> sortedResult=selectBean(Book.class).orderBy("author.name").executeFro
 假设`bookCollection`中的每个Bean有一个实现了`Comparable`的名称为`author.name`的属性，上面的代码针对每个Bean的`author.name`调用他们的`compareTo`方法来比较从而进行排序
 这个功能其实就是使用一个[ComparableObjectComparator](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/comparators/ComparableObjectComparator.java) 应用在Bean的属性值上进行排序。`ComparableObjectComparator`类的`compare`方法的执行逻辑如下所示：
 
-1. First convert the input objects to comparable instances(comparable1, comparable2). If they are null or not instance of comparable, the converted result is null. 
-  * If both converted result are null, return 0. 
-  * If comparable1 is null and comparable2 is not null, return -1 
-  * If comparable1 is not null and comparable2 is null, return 1
-2. Then return comparable1.compareTo(comparable2) 
-3. If there is an exception in the above step, return 0 as the result 
-
-### DESC & ASC Sorting
-For all sorting methods, the default sorting way is considered as `ASC` sorting, you can easily revert the sort method by calling `desc()` method. Sample code as below:
+1. 首先把输入的参数转换为`Comparable`实例（comparable1，comparable2）。 如果输入参数是null或者不是`Comparable`的实现类，则转换结果视为null。
+ * 如果转换结果都为null，则返回0
+ * 如果comparable1是null，而comparable2不是null，则返回-1
+ * 如果comparable1不是null，而comparable2是null，则返回1
+2. 然后返回comparable1.compareTo(comparable2)
+3. 如果在上面的步骤中有异常发生，则返回0。
+### 正序和逆序
+在上面所述的这些排序中，默认情况下都视为正序，你可以使用`desc()`方法来逆转顺序。例子代码如下所示：
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy("author.name",beanPropertyComparator).desc().executeFrom(bookCollection);
 ```
-Above codes have the same effect as below code:
+上面的代码是下面代码的简化：
 ```java
 List copied = new ArrayList(bookCollection);
 Collections.sort(copied, new Comparator() {
   @Override
   public int compare(Object o1, Object o2) {
-    return 0-beanPropertyComparator.compare(getProperty(o1), getProperty(o2));//to reverse the compare result
+    return 0-beanPropertyComparator.compare(getProperty(o1), getProperty(o2));//逆转比较结果
   }
 
   private Object getProperty(Object o) {
@@ -149,24 +148,24 @@ Collections.sort(copied, new Comparator() {
 });
 sortedResult=copied;
 ```
-You can apply the `desc()` method for other sorting methods like below:
+`desc()`方法也可以用于其他的排序方式，如下所示：
 ```java
 List<Book> sortResult=selectBean(Book.class).orderBy(yourComparator).desc().executeFrom(bookCollection);
 List<Book> sortResult=selectBean(Book.class).orderBy("author.name").desc().executeFrom(bookCollection);
 ```
-An `asc()` method is provided to rollback the calling of the `desc()` method so that you can sort different bean collections in different direction. Sample code as below:
+我们还提供了一个`asc()`方法用于抵消`desc()`方法，因此你可以使用不同的顺序来对不用的Bean集合进行排序。示例代码如下：
 ```java
 BeanQuery query=selectBean(Book.class).orderBy(yourComparator).desc();
 List<Book> result1=query.executeFrom(bookCollection1);
 List<Book> result2=query.asc().executeFrom(bookCollection2);
 ```
-## Filtering
-Filtering is implemented by
+## 过滤
+过滤是这样实现的：
  
-1. Converting Hamcrest Matchers to [commons-collections Predicate](http://commons.apache.org/proper/commons-collections/javadocs/api-release/org/apache/commons/collections4/Predicate.html),
-2. Call [CollectionUtils.filter](http://commons.apache.org/proper/commons-collections/javadocs/api-release/org/apache/commons/collections4/CollectionUtils.html#filter(java.lang.Iterable, org.apache.commons.collections4.Predicate)) method
+1. 首先把Hamcrest Matchers 转换成 [commons-collections Predicate](http://commons.apache.org/proper/commons-collections/javadocs/api-release/org/apache/commons/collections4/Predicate.html),
+2. 调用[CollectionUtils.filter](http://commons.apache.org/proper/commons-collections/javadocs/api-release/org/apache/commons/collections4/CollectionUtils.html#filter(java.lang.Iterable, org.apache.commons.collections4.Predicate)) 方法来过滤。
   
-you can read section [Hamcrest matchers](#hamcrest-matchers) for more infomation.
+更多信息请阅读[Hamcrest matchers](#hamcrest-matchers) 。
 
 Bean Query allows you to filter a collection of java beans with Hamcrest Matchers. The matchers can be applied on bean itself or on bean properties.
 ```java
