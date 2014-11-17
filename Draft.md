@@ -20,10 +20,9 @@ Bean Query 复用[Apache Commons BeanUtils](http://commons.apache.org/proper/com
 * 如果你喜欢基于测试用例的使用介绍,[BeanQueryExample.java](https://github.com/Jimmy-Shi/bean-query/blob/master/src/test/java/cn/jimmyshi/beanquery/example/BeanQueryExample.java)用Junit测试用例的方式介绍了BeanQuery的使用方式。
 
 ## 使用Bean Query
-In order to use BeanQuey, you need to know how to enable the BeanQuery project, how to create the BeanQuery instance, how to setup where condition, how to setup sorting `Comparator`, and how to execute the BeanQuery.
-This section lead you to go through all important methods of this BeanQuery lib. 
+要使用BeanQuery，你需要知道如何在项目中启用BeanQuery， 如何创建BeanQuery实例，如何设置过滤条件，如何设置`Comparator`用于排序以及如何执行BeanQuery。这一节引导你遍历一下BeanQuery库中所有重要的方法。
 
-* 1. Added BeanQuery to your project dependencies.
+* 1. 添加BeanQuery到你的项目中
 ```xml
 <dependency>
   <groupId>cn.jimmyshi</groupId>
@@ -31,11 +30,11 @@ This section lead you to go through all important methods of this BeanQuery lib.
   <version>${Bean-Query-Version}</version>
 </dependency>
 ```
-* 2. Static import BeanQuery
+* 2. 静态导入t BeanQuery
 ```java
 import static cn.jimmyshi.beanquery.BeanQuery.*;
 ```
-* 3. Create a [BeanQuery](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/BeanQuery.java) instance with one of the below methods.
+* 3. 下面的各个方法都可以用于创建[BeanQuery](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/BeanQuery.java)实例.
 ```java
 public static BeanQuery<Map<String, Object>> select(KeyValueMapSelector... selectors);
 public static BeanQuery<Map<String, Object>> select(String selectString);
@@ -44,13 +43,13 @@ public static <T> BeanQuery<T> selectBean(Class<T> beanClass);
 public static <T> BeanQuery<T> select(Selector<T> selector);
 ```
 
-* 4. Setup filtering condition(optional) with below methods:
+* 4. 使用下面的方法设置过滤条件（可选）:
 ```java
 public BeanQuery<T> where(Matcher matcher);
 public BeanQuery<T> where(Matcher... matchers);
 ```
 
-* 5. Setup comparators (optional) to sort the filtered result with below methods:
+* 5. 使用下面的方法来设置comparators（可选）以对过滤万的结果进行排序:
 ```java
 public BeanQuery<T> orderBy(Comparator beanComparator);
 public BeanQuery<T> orderBy(String orderByProperty);
@@ -58,7 +57,7 @@ public BeanQuery<T> orderBy(String orderByProperty, Comparator propertyValueComp
 public BeanQuery<T> desc();
 public BeanQuery<T> asc();
 ```
-* 6. Execute the BeanQuery
+* 6. 执行BeanQuery
 ```java
 public BeanQuery<T> from(Collection<?> from);
 public BeanQuery<T> from(Object bean);
@@ -66,32 +65,32 @@ public List<T> execute();
 public List<T> executeFrom(Collection<?> from);
 public T executeFrom(Object bean);
 ``` 
-* 7. Composing all methods above together
+* 7. 把上面提到的这些方法组合到一起
 ```java
-//on a collection of beans
+//针对Bean集合
 List<Map<String,Object>> result=select("name,price").from(bookCollection).where(value("name",startsWith("abc"))).execute();
 List<Map<String,Object>> result=select("name,price").where(value("name",startsWith("abc"))).executeFrom(bookCollection);
-//on one bean
+//针对一个Bean
 List<Map<String,Object>> result=select("name,price").from(book).where(value("name",startsWith("abc"))).execute();
 Map<String,Object> result=select("name,price").where(value("name",startsWith("abc"))).executeFrom(book);
 ```
-## Sorting
-Bean Query allows to sort a collection of java beans easily. Currently 3 sorting types are supported.
-### Sorting Beans with comparator applied on bean
+## 排序
+Bean Query使得Java Bean集合的排序变得简单。当前支持三种排序方式。
+### 使用应用在Bean上的Comparator来排序
 ```java
 List<Book> sortedResult=selectBean(Book.class).orderBy(yourComparator).executeFrom(bookCollection);
 ```
-Above codes sort `bookCollection` with `yourComparator`. It has the same effect as below code:
+上面的代码使用`yourComparator`对`bookCollection`进行排序。它和下面的这些代码有同样的效果：
 ```java
 List<Book> copied = new ArrayList<Book>(bookCollection);
 Collections.sort(copied, yourComparator);
 sortedResult=copied;
 ```
-### Sorting Beans by comparator applied on bean property
+### 使用应用在Bean属性上的Comparator来排序
 ```java
 List<Book> sortedResult=selectBean(Book.class).orderBy("author.name",beanPropertyComparator).executeFrom(bookCollection);
 ```
-Above codes sort `bookCollection` with `beanPropertyComparator` applied on items' `author.name` property value. They have the same effect as below code:
+上面的代码针对`beanPropertyComparator`Bean集合中的每个Bean的`author.name`属性值来进行排序。它和下面的这些代码有同样的效果：
 ```java
 List<Book> copied = new ArrayList<Book>(bookCollection);
 Collections.sort(copied, new Comparator() {
@@ -111,13 +110,13 @@ Collections.sort(copied, new Comparator() {
 sortedResult=copied;
 ```
 
-The string object "author.name" is a property name to fetch property values from java beans, read section [BeanUtils property name](#beanutils-property-name) for more information.
-### Sorting Beans by comparable bean property
+字符串 "author.name" 是一个用于从Bean中获取属性值的属性名，阅读章节[BeanUtils property name](#beanutils-property-name) 以获取更多信息。
+### 使用Bean的Comparable的属性来排序
 ```java
 List<Book> sortedResult=selectBean(Book.class).orderBy("author.name").executeFrom(bookCollection);
 ```
-Above codes assume that each item of the `bookCollection` has a comparable property `author.name`. For each `author.name` call their `compareTo` method to compare.
-This function is implemented by providing a [ComparableObjectComparator](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/comparators/ComparableObjectComparator.java) to compare the property value. The `compare` method of this `ComparableObjectComparator` works in the below way:
+假设`bookCollection`中的每个Bean有一个实现了`Comparable`的名称为`author.name`的属性，上面的代码针对每个Bean的`author.name`调用他们的`compareTo`方法来比较从而进行排序
+这个功能其实就是使用一个[ComparableObjectComparator](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/comparators/ComparableObjectComparator.java) 应用在Bean的属性值上进行排序。`ComparableObjectComparator`类的`compare`方法的执行逻辑如下所示：
 
 1. First convert the input objects to comparable instances(comparable1, comparable2). If they are null or not instance of comparable, the converted result is null. 
   * If both converted result are null, return 0. 
