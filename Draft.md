@@ -2,7 +2,7 @@
 ===
 
 # 目录
-1. [Usage](#usage)  
+1. [Usage](#用法)  
 1.1. [Enabling Bean Query](#using-bean-query)  
 1.2. [Sorting](#sorting)  
 1.3. [Filtering](#filtering)  
