@@ -15,7 +15,7 @@
 Bean Query 复用[Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/), [Apache Commons Collections](http://commons.apache.org/proper/commons-collections/), [Java Hamcrest](http://hamcrest.org/JavaHamcrest/) 
 来简化对Bean集合的[排序](#sorting), [过滤](#filtering) 和 [转换](#converting)。
 
-* 第一节 [使用Bean Query](#using-bean-query) 引导你了解BeanQuery所有重要的方法。 
+* 第一节 [使用Bean Query](#使用bean-query) 引导你了解BeanQuery所有重要的方法。 
 * [排序](#sorting), [过滤](#filtering)和[转换](#converting) 这三节根据使用场景分类介绍用法。
 * 如果你喜欢基于测试用例的使用介绍,[BeanQueryExample.java](https://github.com/Jimmy-Shi/bean-query/blob/master/src/test/java/cn/jimmyshi/beanquery/example/BeanQueryExample.java)用Junit测试用例的方式介绍了BeanQuery的使用方式。
 
