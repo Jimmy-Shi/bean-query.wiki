@@ -167,7 +167,7 @@ List<Book> result2=query.asc().executeFrom(bookCollection2);
   
 更多信息请阅读[Hamcrest matchers](#hamcrest-matchers) 。
 
-Bean Query allows you to filter a collection of java beans with Hamcrest Matchers. The matchers can be applied on bean itself or on bean properties.
+Bean Query允许用户使用Hamcrest Matchers来对Bean集合进行过滤。Hamcrest Matchers可以应用在Bean本身也可以应用是Bean属性上。
 ```java
 List<Book> result=selectBean(Book.class)
                   .where(
@@ -178,12 +178,12 @@ List<Book> result=selectBean(Book.class)
                   )
                   .executeFrom(bookCollection);
 ```
-After execution, object `result` contains books that their names started with "Book1" or is "Book2" and their prices between 53 & 65.
+执行完上面的代码之后，集合`result`中的book都是`name`属性都是以`Book1`开头，或者是等于`Book2`，并且其`price`属性的值界于53和65中间。
 
-* Static methods `anyOf`, `startsWith`, `is`, `greaterThan` and `lessThan` are built-in Hamcrest matcher methods.
-* Static method `BeanPropertyMatcher value(String property, Matcher<?> matcher)` is defined by Bean Query to allow Hamcrest matchers applied on bean properties.
-* The string object "name" and "price" are a property name to fetch property value of a java bean, read section [BeanUtils property name](#beanutils-property-name) for more information.
- 
+
+* 静态方法`anyOf`, `startsWith`, `is`, `greaterThan`和`lessThan`都是Hamcrest matcher自带的方法。
+* 静态方法`BeanPropertyMatcher value(String property, Matcher<?> matcher)`是Bean Query实现的用于把Hamcrest matchers应用到Bean属性上。
+* 字符串"name"和"price"都是用于获取Bean属性值的属性名，参考[BeanUtils property name](#beanutils-property-name)以获取更多信息。
 ## Converting
 Bean Query allows to convert the sorted/filtered result into a (list of) other object(s). There are 2 predefined converting behavior.
 ### Converting to specified java type
