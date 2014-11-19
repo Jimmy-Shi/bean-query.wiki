@@ -242,31 +242,32 @@ List<Map<String, Object>> result = select(property("name"), property("price"), p
 * key=p, value=book.getPrice()
 * key=mainAuthor, value=book.getMainAuthor()
 
-The string objects "name", "price", "mainAuthor" are property names to fetch property values of a java bean, read section [BeanUtils property name](#beanutils-property-name) for more information.
 
-The token "as" is a separator between property name and alias, it is case sensitive.
+字符串"name"，"price"和"mainAuthor"是用于获取Java Bean的属性名称，请阅读[BeanUtils property name](#beanutils-property-name)以获取更多信息。
 
-#### Converting to Map with mixed selectors
-You can mix the java class based selector and property selector together. For example:
+字符"as"是用于隔离属性名称和别名的，必须是全小写的。
+
+#### 混合使用Selector把对象转换成Map
+可以混合使用基于Java类型的Selector和属性别名的Selector，比如：
 ```java
 List<Map<String, Object>> result = select(allOf(Book.class).except("authorList","authorMap","mainAuthor"),
                                           property("price").as("p"),
                                           property("mainAuthor")
                                          ).from(bookCollection).execute();
 ```
-### Customize converting
-By implementing a [Selector<T>](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/Selector.java) instance and create BeanQuery instance by calling the `public static <T> BeanQuery<T> select(Selector<T> selector)` method, You can customize the converting.
+### 自定义转换
+通过实现[Selector<T>](https://github.com/Jimmy-Shi/bean-query/blob/master/src/main/java/cn/jimmyshi/beanquery/Selector.java)的一个子类并使用`public static <T> BeanQuery<T> select(Selector<T> selector)`方法来创建BeanQuery实例，就可以实现自定义转换。
 
-# Concepts
+# 概念
 ## Hamcrest matchers
-Hamcrest is a framework for writing matcher objects allowing 'match' rules to be defined declaratively. 
-* Read [Java Hamcrest Tutorial](https://code.google.com/p/hamcrest/wiki/Tutorial) to learn it.
-* Code repository of Hamcrest matchers: https://github.com/hamcrest/JavaHamcrest.
+Hamcrest是一个用于编写matcher对象来声明式的定义匹配规则的框架。
+* 教程地址：https://code.google.com/p/hamcrest/wiki/Tutorial
+* 代码仓库: https://github.com/hamcrest/JavaHamcrest
 
-Since `BeanQuery` is a subclass of the `org.hamcrest.Matchers` class, once you static import the `BeanQuery`, all the Hamcrest built-in matchers are available.
+由于`BeanQuery`继承了`org.hamcrest.Matchers`，当你静态导入BeanQuery之后，所有Hamcrest内置的matcher就都可以直接使用了。
 
-### Useful matchers
-Below content of this section is copied from the Hamcrest tutorial.
+### 一些比较有用的matcher
+下面这些内容是拷贝之Hamcrest的教程的。
 
 Hamcrest comes with a library of useful matchers. Here are some of the most important ones.
 * Core
@@ -299,37 +300,37 @@ Hamcrest comes with a library of useful matchers. Here are some of the most impo
   - containsString, endsWith, startsWith - test string matching
 
 ## BeanUtils
-In this BeanQuery lib, we use `BeanUtils` to fetch property value from bean to convert, compare, filter. 
-* Official web site: http://commons.apache.org/proper/commons-beanutils/
-* User Guide: http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#package_description
+在这个BeanQuery库中，我们使用`BeanUtils`来获取Java Bean的属性值用于转换、比较和过滤。
+* 官方网址：http://commons.apache.org/proper/commons-beanutils/
+* 使用说明： http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#package_description
 
-### BeanUtils property name
-The feature we used a lot is the [PropertyUtils.getProperty(Object bean, String name)](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/PropertyUtils.html#getProperty(java.lang.Object, java.lang.String)) method. 
-With this method, it is very easy to fetch simple/nested/indexed/mapped property value of a java bean at runtime. 
+### BeanUtils 属性名
+我们大量的使用了BeanUtils的[PropertyUtils.getProperty(Object bean, String name)](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/PropertyUtils.html#getProperty(java.lang.Object, java.lang.String)) 这个方法。使用这个方法，我们可以很方便在运行时的获取Java Bean基本的、嵌套的、有索引的、映射型的Java Bean的属性值。 
 
-The official guide of this method is section [2.2 Basic Property Access](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#standard.basic) and [2.3 Nested Property Access](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#standard.nested).
-Below sample codes illustrate how to use it in different scenarios. 
-* **Get a simple property value**
+对于这个方法的官方指南是[2.2 Basic Property Access](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#standard.basic)和[2.3 Nested Property Access](http://commons.apache.org/proper/commons-beanutils/javadocs/v1.9.2/apidocs/org/apache/commons/beanutils/package-summary.html#standard.nested)这两章。
+
+下面的例子代码也说明了针对不同的使用场景的属性名的格式是怎么样的。
+* **获取基本属性的值**
 ```java
 String authorName=(String)PropertyUtils.getProperty(book,"authorName");
-//above line is the same with below code
+//上面这行代码和下面这行代码是一样的
 String authorName=book.getAuthorName();
 ```
-* **Get a nested property value**
+* **获取嵌套属性的值**
 ```java
 String authorName=(String)PropertyUtils.getProperty(book,"author.name");
-//above line is the same with below code
+//上面这行代码和下面这行代码是一样的
 String authorName=book.getAuthor().getName();
 ```
-* **Get a indexed property value**
+* **获取有索引的属性的值**
 ```java
 Author firstAuthor=(Author)PropertyUtils.getProperty(book,"authors[0]");
-//above line is the same with below code
+//上面这行代码和下面这行代码是一样的
 Author firstAuthor=book.getAuthors().get(0);
 ```
-* **Get a mapped property value**
+* **获取Map中的Value**
 ```java
 String postCode=(String)PropertyUtils.getProperty(book,"author.addresses(home).postCode");
-//above line is the same with below code
+//上面这行代码和下面这行代码是一样的
 Author postCode=book.getAuthor().getAddresses().get("home").getPostCode();
 ```
