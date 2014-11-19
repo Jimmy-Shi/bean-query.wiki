@@ -184,59 +184,59 @@ List<Book> result=selectBean(Book.class)
 * 静态方法`anyOf`, `startsWith`, `is`, `greaterThan`和`lessThan`都是Hamcrest matcher自带的方法。
 * 静态方法`BeanPropertyMatcher value(String property, Matcher<?> matcher)`是Bean Query实现的用于把Hamcrest matchers应用到Bean属性上。
 * 字符串"name"和"price"都是用于获取Bean属性值的属性名，参考[BeanUtils property name](#beanutils-property-name)以获取更多信息。
-## Converting
-Bean Query allows to convert the sorted/filtered result into a (list of) other object(s). There are 2 predefined converting behavior.
-### Converting to specified java type
+## 转换
+Bean Query可以用于把排序/过滤过的Bean（集合）转换成一种其他格式的Bean（集合）。当前提供了两种转换方式。
+
+### 转换成特定的Java类型
 ```java
 List<Book> sortResult=selectBean(Book.class).executeFrom(bookCollection);
 ```
-Above codes convert the bookCollection into a list of `Book` instances. For items that are not instances of the `Book` class, the converted results are null.
+上面的代码把bookCollection转换成一个子项为`Book`类型的列表。对于bookCollection中非`Book`及其子类的对象，其转换结果为null。
 
-If you don't want to change items types in the result, you just want to filter/sort a (collection of) java bean(s) that might be of different type of unknown types, you can create the BeanQuery instance using `Object.class` like below.
+如果你不想改变子项的类型，只是对对象集合进行过滤、排序的话，那么你可以使用`Object.class`来创建BeanQuery实例。代码如下所示:
 ```java
 BeanQuery<Object> beanQuery=selectBean(Object.class);
 ```
-### Converting to Map
-With the converting to map function, you can pick some (nested) properties of the (sorted/filtered result) bean(s) into a (list of) map(s).
+### 转换成Map对象
+使用转换成Map对象这个功能，你可以抽取对象（集合中）对象的（嵌套的）属性形成Map对象（列表）。
 ```java
 List<Map<String,Object>> result=select("price,name,mainAuthor.name as mainAuthorName").from(bookCollection).execute();
 ``` 
-After executing above line, all items of the `result` object is a `LinkedHashMap` instance with 3 entries in below order:
+执行完上述代码之后，`result`列表中的每个Map都是`java.util.LinkedHashMap`示例，每个Map的都由下面的这三个Entry组成：
 * key=price, value=book.getPrice()
 * key=name, value=book.getName()
 * key=mainAuthorName, value=book.getMainAuthor().getName()
 
-To execute on a single object, you should code like below:
+把一个对象转换成一个Map的代码如下所示：
 ```java
 Map<String,Object> result=select("price,name,mainAuthor.name as mainAuthorName").executeFrom(book);
 ```
-#### Converting to Map based on a java class
+#### 基于Java类信息把对象转换成Map
 ```java
 List<Map<String, Object>> result = select(allOf(Book.class)).from(bookCollection).execute();
 ```
-Assuming besides the `getClass()` method, the `Book` class has 3 public property read methods: `public String getName()`,`public Double getPrice()` and `public Author getMainAuthor()`,
-After executing above codes, all items of the `result` object is a `LinkedHashMap` instance with 3 entries:
+假设除了`getClass()`方法之外，类`Book`还有三个`public`的读方法：`public String getName()`,`public Double getPrice()`和`public Author getMainAuthor()`。在执行完上面的这块代码之后，`result`列表中的每个Map都是`java.util.LinkedHashMap`示例，每个Map的都由下面的这三个Entry组成：
 * key=name, value=book.getName()
 * key=price, value=book.getPrice()
 * key=mainAuthor, value=book.getMainAuthor()
 
-If you don't want to know the price and name, you don't have to included them in the result map items. It is very simple to `except` them when creating the BeanQuery instance. Sample code below:
+如果你需要在结果Map中排除`price`和`name`，可以在创建BeanQuery实例时候使用`except`方法来排除之，例子代码如下：
 ```java
 List<Map<String, Object>> result = select(allOf(Book.class).except("name","price")).from(bookCollection).execute();
 ``` 
-You can also add more fields to the map items by using the `add` method. Sample code below:
+你也可以使用`add`方法来添加其他的属性，例子代码如下：
 ```java
 List<Map<String, Object>> result = select(allOf(Book.class).add("paperPrice","digitalPrice")).from(bookCollection).execute();
 ```
-**The `except` and `add` methods are designed for scenario that the based class to construct the BeanQuery and items in the from collection are of different types.**
+**`except`和`add`方法是设计来用于这种场景的：用于构建BeanQuery的对象类型和用于执行的对象集合中的对象类型不是同一个类型。**
 
-#### Converting to Map using property name and alias
+#### 使用属性和别名把对象转换成Map
 ```java
 List<Map<String, Object>> result = select("name","price","price as p", "mainAuthor").executeFrom(bookCollection);
 List<Map<String, Object>> result = select("name,price,price as p, mainAuthor").executeFrom(bookCollection);
 List<Map<String, Object>> result = select(property("name"), property("price"), property("price").as("p"),property("mainAuthor")).executeFrom(bookCollection);
 ```
-The above 3 lines of code has the same effect. After executing any line of them, all items of the `result` object is a `LinkedHashMap` instance with 4 entries:
+上面的三行代码都是一样的效果，执行完其中的任意一行之后,`result`列表中的每个Map都是`java.util.LinkedHashMap`示例，每个Map的都由下面的这四个Entry组成：
 * key=name, value=book.getName()
 * key=price, value=book.getPrice()
 * key=p, value=book.getPrice()
