@@ -2,6 +2,24 @@ Bean-Query 新闻页
 =============
 [Click Here](News_en) for English version.
 
+## [2014-11-21] 功能改进版(1.1.0)已发布
+
+修改内容:
+
+* 支持用户自定义排序
+* 支持用户自定义转换
+* 支持对一个对象进行转换和过滤
+* 提供了完整的使用说明文档
+
+在Maven项目中引用:
+```xml
+<dependency>
+  <groupId>cn.jimmyshi</groupId>
+  <artifactId>bean-query</artifactId>
+  <version>1.1.0</version>
+</dependency>
+```
+
 ## [2014-11-03] 修改Bug的版本(1.0.1)已发布
 修改内容：
 * [修复输入对象被排序的属性不存在或者为Null时出错的bug](https://github.com/Jimmy-Shi/bean-query/issues/3)
