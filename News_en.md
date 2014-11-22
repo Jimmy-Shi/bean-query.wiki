@@ -2,6 +2,31 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2014-11-22] Enhancement version (1.1.1) Released
+
+Change log:
+
+* Make customized converting easier.
+
+Sample Code
+```java
+List<String> bookNames=select(new DefaultSelector<String>() {
+      @Override
+      public String select(Object item) {
+        return ((Book)item).getName();
+      }
+    }).executeFrom(bookCollection);
+```
+
+Add it to your project via Maven
+```xml
+<dependency>
+  <groupId>cn.jimmyshi</groupId>
+  <artifactId>bean-query</artifactId>
+  <version>1.1.1</version>
+</dependency>
+```
+
 ## [2014-11-21] Enhancement version (1.1.0) released
 
 Change log:
