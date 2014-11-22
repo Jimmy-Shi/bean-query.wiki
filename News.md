@@ -2,6 +2,30 @@ Bean-Query 新闻页
 =============
 [Click Here](News_en) for English version.
 
+## [2014-11-22] 功能改进版(1.1.1)已发布
+
+修改内容：
+* 简化用户自定义转换
+
+例子：
+```java
+List<String> bookNames=select(new DefaultSelector<String>() {
+      @Override
+      public String select(Object item) {
+        return ((Book)item).getName();
+      }
+    }).executeFrom(bookCollection);
+```
+
+在Maven项目中引用:
+```xml
+<dependency>
+  <groupId>cn.jimmyshi</groupId>
+  <artifactId>bean-query</artifactId>
+  <version>1.1.1</version>
+</dependency>
+```
+
 ## [2014-11-21] 功能改进版(1.1.0)已发布
 
 修改内容:
