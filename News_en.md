@@ -2,6 +2,11 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2015-01-05] Bug fixing version (1.1.2) Released
+
+Change log:
+* change all logger to instance variables to fix the enable repository selector, read http://wiki.apache.org/commons/Logging/StaticLog to understand why
+
 ## [2014-11-22] Enhancement version (1.1.1) Released
 
 Change log:
