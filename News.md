@@ -2,6 +2,11 @@ Bean-Query 新闻页
 =============
 [Click Here](News_en) for English version.
 
+## [2015-01-05] Bug修复版(1.1.2)已发布
+
+修改内容：
+* 把所有的logger对象都改成实例变量，修改原因请查看http://wiki.apache.org/commons/Logging/StaticLog
+
 ## [2014-11-22] 功能改进版(1.1.1)已发布
 
 修改内容：
