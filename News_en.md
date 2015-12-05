@@ -2,6 +2,11 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2015-12-05] Bug Fix version (1.1.4) Released
+
+Change log：
+* Fix bug:[failed when property name containing token `as` ](../issues/10)
+
 ## [2015-12-05] Enhancement (1.1.3) Released
 
 Change log:
