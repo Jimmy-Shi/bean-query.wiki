@@ -2,6 +2,12 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2015-12-05] Enhancement (1.1.3) Released
+
+Change log:
+* Added a `BeanQuery.nested()` method，with calling this method, properties or alias with same prefix will be returned as in a map. Check out [Allow format result into a map](../issues/9) for more details. 
+* Mark method `BeanQuery.selectBean` as `@deprecated`, added another method with same function named `BeanQuery.select`.
+
 ## [2015-01-05] Bug fixing version (1.1.2) Released
 
 Change log:
