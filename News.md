@@ -5,7 +5,7 @@ Bean-Query 新闻页
 ## [2015-12-05] Bug修复版(1.1.4)已发布
 
 修改内容：
-* 修复Bug:[failed when property name containing token `as` ](../issues/9)
+* 修复Bug:[failed when property name containing token `as` ](../issues/10)
 
 ## [2015-12-05] 功能改进版(1.1.3)已发布
 
