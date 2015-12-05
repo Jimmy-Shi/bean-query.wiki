@@ -5,7 +5,7 @@ Bean-Query 新闻页
 ## [2015-12-05] 功能改进版(1.1.3)已发布
 
 修改内容：
-* 添加`BeanQuery.nested()`方法，调用该方法后，具有同样前缀的属性或者别名会被放到一个Map中返回，详情请看[[Allow format result into a map|#9]]
+* 添加`BeanQuery.nested()`方法，调用该方法后，具有同样前缀的属性或者别名会被放到一个Map中返回，详情请看[Allow format result into a map](../issues/9)
 * 把`BeanQuery.selectBean`方法标为`@deprecated`，并添加同一样功能的方法，命名为`BeanQuery.select`
 
 ## [2015-01-05] Bug修复版(1.1.2)已发布
