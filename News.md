@@ -2,6 +2,19 @@ Bean-Query 新闻页
 =============
 [Click Here](News_en) for English version.
 
+## [2016-04-02] 功能改进版版(1.1.5)已发布
+
+修改内容：
+* 添加新的功能:[增加多重排序的支持](../issues/11)
+
+```java
+List<Book> sortedResult=select(Book.class).orderBy(
+                                           orderByProperty("author.name").desc(), 
+                                           orderByProperty("bookName"),
+                                           yourOwnComparator
+                                         ).executeFrom(bookCollection);
+```
+
 ## [2015-12-05] Bug修复版(1.1.4)已发布
 
 修改内容：
