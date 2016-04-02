@@ -2,6 +2,18 @@ Bean-Query News
 =============
 [点击这里](News) 查看中文版.
 
+## [2016-04-02] Enhancement (1.1.5) Released
+
+Change log:
+* New feature: Supporting chained comparators (../issues/10)
+
+```java
+List<Book> sortedResult=select(Book.class).orderBy(
+                                           orderByProperty("author.name").desc(), 
+                                           orderByProperty("bookName"),
+                                           yourOwnComparator
+                                         ).executeFrom(bookCollection);
+```
 ## [2015-12-05] Bug Fix version (1.1.4) Released
 
 Change log：
